@@ -7,7 +7,7 @@ from datetime import datetime
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
@@ -23,13 +23,28 @@ async def async_setup_entry(
 ) -> None:
     """Set up sensors."""
     coordinator: Mac2MQTTCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities(
-        [
-            Mac2MQTTBatteryEntity(coordinator),
-            Mac2MQTTDisplayChangedAtEntity(coordinator),
-            Mac2MQTTPowerSourceEntity(coordinator),
-        ]
-    )
+    async_add_entities([Mac2MQTTDisplayChangedAtEntity(coordinator)])
+
+    # Desktop Macs (Mac mini, iMac, Mac Studio) have no battery: the daemon
+    # publishes no battery/power_source there, so only create these sensors
+    # once a Mac actually reports a battery.
+    battery_added = False
+
+    @callback
+    def _add_battery_entities() -> None:
+        nonlocal battery_added
+        if battery_added or coordinator.data.get("battery") is None:
+            return
+        battery_added = True
+        async_add_entities(
+            [
+                Mac2MQTTBatteryEntity(coordinator),
+                Mac2MQTTPowerSourceEntity(coordinator),
+            ]
+        )
+
+    entry.async_on_unload(coordinator.async_add_listener(_add_battery_entities))
+    _add_battery_entities()
 
 
 class Mac2MQTTBatteryEntity(Mac2MQTTEntity, SensorEntity):

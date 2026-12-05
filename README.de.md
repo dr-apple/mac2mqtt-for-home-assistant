@@ -8,7 +8,7 @@
 
 Home-Assistant-Integration für [`mac2mqtt` / `mac2mqttd`](https://github.com/dr-apple/mac2mqtt) – ein kleiner macOS-Dienst, der den Zustand deines Macs (Monitor, Sperre, Akku, Wiedergabe, Lautstärke) per MQTT veröffentlicht und Befehle annimmt (Ruhezustand, Sprachausgabe, Mitteilung, App öffnen …). Diese Integration macht aus den Topics ein richtiges Home-Assistant-Gerät mit Entitäten.
 
-Version `0.12.1` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1` getestet. Die Entity-IDs bleiben stabil, wenn sich MQTT-Topic oder Computername ändern.
+Version `0.12.2` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1` getestet. Die Entity-IDs bleiben stabil, wenn sich MQTT-Topic oder Computername ändern.
 
 ![So funktioniert's: Mac ⇄ MQTT-Broker ⇄ Home Assistant](docs/images/how-it-works.svg)
 

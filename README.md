@@ -8,7 +8,7 @@
 
 Custom Home Assistant integration for [`mac2mqtt` / `mac2mqttd`](https://github.com/dr-apple/mac2mqtt) – a small macOS daemon that publishes the state of your Mac (display, lock, battery, media, volume) via MQTT and accepts commands (sleep, say, notification, open app …). This integration turns those topics into a proper Home Assistant device with entities.
 
-Version `0.12.1` is compatible with Home Assistant `2026.8` and tested against `2026.8.1`. Entity IDs remain stable when the MQTT topic or computer name changes.
+Version `0.12.2` is compatible with Home Assistant `2026.8` and tested against `2026.8.1`. Entity IDs remain stable when the MQTT topic or computer name changes.
 
 ![How it works: Mac ⇄ MQTT broker ⇄ Home Assistant](docs/images/how-it-works.svg)
 
