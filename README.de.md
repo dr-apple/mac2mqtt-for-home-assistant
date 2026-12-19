@@ -18,6 +18,8 @@ Version `0.12.2` ist mit Home Assistant `2026.8` kompatibel und gegen `2026.8.1`
 
 ▶ **[Auf YouTube ansehen](https://youtu.be/dFKfCVW2rZc)** (ca. 3 Minuten): Installation über den Home-Assistant-Marketplace und alle Funktionen in Aktion. Dazu gibt es einen [40-Sekunden-Short](https://youtube.com/shorts/s4F8T1BCyOY).
 
+▶ **Neu: [Update-Video zu Version 0.14](https://youtu.be/2wITIz_gcXc)** (ca. 1½ Minuten): Intel-Macs, Passwort im Schlüsselbund, signierte Updates, Deutsch/Englisch und das neue Symbol. Dazu ein [30-Sekunden-Short](https://youtube.com/shorts/Q3bMpbAK3P8).
+
 ## Funktionen
 
 - `binary_sensor`: Alive, Display, Locked, Media Playing
